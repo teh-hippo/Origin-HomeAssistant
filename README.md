@@ -26,7 +26,7 @@ A custom Home Assistant integration for **Origin Energy (Australia)** that pulls
    - `sensor.origin_energy_hot_water_meter_reading` (`L` cumulative meter reading and tariff rates when an `EMBEDDED_HOT_WATER` service is present)
    - `sensor.origin_energy_hot_water_billing_cycle_cost` (`$` hot water charges in the current billing cycle)
    - `sensor.origin_energy_billing_cycle_gas_usage` (`MJ` gas usage in the current billing cycle when a `GAS` service is present)
-   - `sensor.origin_energy_current_import_rate` and `sensor.origin_energy_current_export_credit` (`$/kWh` rate in force now, from the time-of-use windows; created on plans that return windows)
+   - `sensor.origin_energy_current_import_rate` and `sensor.origin_energy_current_export_credit` (`$/kWh` rate in force now, from the time-of-use windows, with the current `band` as an attribute; created on plans that return windows)
    - `sensor.origin_energy_latest_usage_data` (timestamp of the newest hour of usage imported; Origin publishes usage a day behind)
    - `sensor.origin_energy_last_update` (timestamp of last successful poll)
 
