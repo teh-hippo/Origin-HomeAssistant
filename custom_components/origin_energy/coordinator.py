@@ -1174,6 +1174,12 @@ class OriginEnergyCoordinator(DataUpdateCoordinator[OriginEnergyData]):
         for start, point in usable:
             if cursor.last_start is not None and start <= cursor.last_start:
                 continue
+            if (
+                self.time_unit == "HOURLY"
+                and point.get("supplyCost") is None
+                and start == usable[-1][0]
+            ):
+                break
 
             consumption_kwh = (point.get("totalConsumedEnergy") or 0) * energy_scale
             if point.get("totalCost") is not None:
