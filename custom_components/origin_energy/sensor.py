@@ -359,6 +359,16 @@ class OriginEnergyTimeOfUseSensor(OriginEnergySensor):
     def native_value(self) -> Any:
         if self.coordinator.data is None:
             return None
-        rates = self.entity_description.value_fn(self.coordinator.data)
-        rate = rate_at(rates, dt_util.now(self.coordinator.timezone))
+        rate = self._current_rate()
         return rate["rate_dollars_per_kwh"] if rate else None
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any] | None:
+        if self.coordinator.data is None:
+            return None
+        rate = self._current_rate()
+        return {"band": rate["time_of_day"].lower() if rate else None}
+
+    def _current_rate(self) -> dict[str, Any] | None:
+        rates = self.entity_description.value_fn(self.coordinator.data)
+        return rate_at(rates, dt_util.now(self.coordinator.timezone))
